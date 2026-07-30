@@ -1,0 +1,37 @@
+@host = http://localhost:5080
+
+### Create an order (note the Metadata bag - stored in the jsonb column)
+POST {{host}}/api/orders
+Content-Type: application/json
+
+{
+  "customerId": "11111111-1111-1111-1111-111111111111",
+  "items": [
+    { "productName": "Mechanical Keyboard", "quantity": 1, "unitPrice": 89.99 },
+    { "productName": "USB-C Cable", "quantity": 2, "unitPrice": 9.5 }
+  ],
+  "metadata": {
+    "priority": "high",
+    "channel": "web"
+  }
+}
+
+### List all orders
+GET {{host}}/api/orders
+
+### Get a single order (replace with a real id from the create response)
+GET {{host}}/api/orders/00000000-0000-0000-0000-000000000000
+
+### DB-specific: search orders by jsonb metadata value
+GET {{host}}/api/orders/search?key=priority&value=high
+
+### Update order status
+PATCH {{host}}/api/orders/00000000-0000-0000-0000-000000000000/status
+Content-Type: application/json
+
+{
+  "status": "Shipped"
+}
+
+### Delete an order
+DELETE {{host}}/api/orders/00000000-0000-0000-0000-000000000000

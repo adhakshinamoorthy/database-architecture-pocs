@@ -1,0 +1,47 @@
+@host = http://localhost:5083
+
+### Create an order
+POST {{host}}/api/orders
+Content-Type: application/json
+
+{
+  "customerId": "11111111-1111-1111-1111-111111111111",
+  "items": [
+    { "productName": "Mechanical Keyboard", "quantity": 1, "unitPrice": 89.99 },
+    { "productName": "USB-C Cable", "quantity": 2, "unitPrice": 9.5 }
+  ]
+}
+
+### List all orders
+GET {{host}}/api/orders
+
+### Get a single order (replace with a real id from the create response)
+GET {{host}}/api/orders/00000000-0000-0000-0000-000000000000
+
+### Update order status a couple of times (Pending -> Processing -> Shipped) to build up
+### some temporal history worth looking at below.
+PATCH {{host}}/api/orders/00000000-0000-0000-0000-000000000000/status
+Content-Type: application/json
+
+{
+  "status": "Processing"
+}
+
+###
+PATCH {{host}}/api/orders/00000000-0000-0000-0000-000000000000/status
+Content-Type: application/json
+
+{
+  "status": "Shipped"
+}
+
+### DB-specific: full change history for this order, straight from SQL Server's
+### auto-generated OrdersHistory table - no audit logging code involved.
+GET {{host}}/api/orders/00000000-0000-0000-0000-000000000000/history
+
+### DB-specific: what did this order look like at a specific point in time?
+### Use a timestamp from between two of the status updates above.
+GET {{host}}/api/orders/00000000-0000-0000-0000-000000000000/as-of?timestamp=2026-07-28T00:00:00Z
+
+### Delete an order
+DELETE {{host}}/api/orders/00000000-0000-0000-0000-000000000000

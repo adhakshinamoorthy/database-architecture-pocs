@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>14.0</LangVersion>
+    <RootNamespace>OrderApi.Mongo</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Official MongoDB EF Core provider. Pulls in MongoDB.Driver as a transitive dependency. -->
+    <PackageReference Include="MongoDB.EntityFrameworkCore" Version="10.0.2" />
+
+    <!-- Keep the driver current so compression dependencies include published security fixes. -->
+    <PackageReference Include="MongoDB.Driver" Version="3.10.0" />
+
+    <!-- Built-in OpenAPI document generation (no Swashbuckle needed on .NET 10). -->
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.10" />
+    <PackageReference Include="Microsoft.OpenApi" Version="2.11.0" />
+  </ItemGroup>
+
+</Project>

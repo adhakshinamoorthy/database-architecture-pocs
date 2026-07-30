@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/OrderApi.Cosmos/OrderApi.Cosmos.csproj" />
+    <Project Path="src/OrderApi.Mongo/OrderApi.Mongo.csproj" />
+    <Project Path="src/OrderApi.Mssql/OrderApi.Mssql.csproj" />
+    <Project Path="src/OrderApi.MySql/OrderApi.MySql.csproj" />
+    <Project Path="src/OrderApi.Postgres/OrderApi.Postgres.csproj" />
+    <Project Path="src/OrderApi.Supabase/OrderApi.Supabase.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ArchitectureConsistency.Tests/ArchitectureConsistency.Tests.csproj" />
+  </Folder>
+</Solution>
