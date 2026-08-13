@@ -16,7 +16,7 @@
     <PackageReference Include="MongoDB.Driver" Version="3.10.0" />
 
     <!-- Built-in OpenAPI document generation (no Swashbuckle needed on .NET 10). -->
-    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.10" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.11" />
     <PackageReference Include="Microsoft.OpenApi" Version="2.11.0" />
   </ItemGroup>
 
