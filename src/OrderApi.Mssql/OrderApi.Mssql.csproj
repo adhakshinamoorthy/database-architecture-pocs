@@ -17,7 +17,7 @@
     </PackageReference>
 
     <!-- The SQL Server EF Core provider - this is what makes Order/OrderItem talk to MSSQL. -->
-    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.10" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.11" />
 
     <!-- Built-in OpenAPI document generation (no Swashbuckle needed on .NET 10). -->
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.10" />
